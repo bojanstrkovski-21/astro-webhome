@@ -979,44 +979,6 @@ import '@fontsource/inter/700.css';
             top: 0;
         }
 
-        /* Search button gets the same frosted-glass keycap style, wallpaper theme only */
-        [data-theme="transparent"] .search-btn span {
-            border-radius: 16px;
-            background: linear-gradient(160deg, rgba(79, 88, 94, 0.28), rgba(61, 72, 77, 0.18));
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(14px) saturate(140%);
-            -webkit-backdrop-filter: blur(14px) saturate(140%);
-            box-shadow:
-                0 4px 10px -4px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25),
-                inset 0 -3px 4px rgba(0, 0, 0, 0.15);
-            overflow: visible;
-            position: relative;
-            transition: transform 0.06s ease-out, box-shadow 0.06s ease-out, filter 0.06s ease-out;
-        }
-
-        [data-theme="transparent"] .search-btn span::before {
-            content: none;
-        }
-
-        [data-theme="transparent"] .search-btn span i {
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            color: var(--fg);
-        }
-
-        [data-theme="transparent"] .search-btn:active span {
-            transform: scale(0.96);
-            filter: brightness(0.9);
-            box-shadow:
-                0 2px 4px -2px rgba(0, 0, 0, 0.4),
-                inset 0 2px 0 rgba(255, 255, 255, 0.06);
-        }
-
-        [data-theme="transparent"] .search-btn:active span i {
-            top: 0;
-        }
-
         /* Same button shape/consistency for the solid theme, without the glass blur (nothing to blur without the wallpaper) */
         [data-theme="solid"] .link-item span,
         [data-theme="solid"] .service-button span {
@@ -1054,41 +1016,6 @@ import '@fontsource/inter/700.css';
 
         [data-theme="solid"] .link-item:active span i,
         [data-theme="solid"] .service-button:active span i {
-            top: 0;
-        }
-
-        /* Search button gets the same shape/consistency on the solid theme too */
-        [data-theme="solid"] .search-btn span {
-            border-radius: 16px;
-            background: linear-gradient(160deg, rgba(79, 88, 94, 0.55), rgba(61, 72, 77, 0.45));
-            border: 1px solid var(--border-color);
-            box-shadow:
-                0 4px 10px -4px rgba(0, 0, 0, 0.4),
-                inset 0 2px 0 rgba(255, 255, 255, 0.08),
-                inset 0 -3px 4px rgba(0, 0, 0, 0.2);
-            overflow: visible;
-            transition: transform 0.06s ease-out, box-shadow 0.06s ease-out, filter 0.06s ease-out;
-        }
-
-        [data-theme="solid"] .search-btn span::before {
-            content: none;
-        }
-
-        [data-theme="solid"] .search-btn span i {
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            color: var(--fg);
-        }
-
-        [data-theme="solid"] .search-btn:active span {
-            transform: scale(0.96);
-            filter: brightness(0.9);
-            box-shadow:
-                0 2px 4px -2px rgba(0, 0, 0, 0.4),
-                inset 0 2px 0 rgba(255, 255, 255, 0.06);
-        }
-
-        [data-theme="solid"] .search-btn:active span i {
             top: 0;
         }
 
@@ -1372,21 +1299,17 @@ import '@fontsource/inter/700.css';
                     </button>
                     <div class="engine-dropdown-list" id="engine-list" role="listbox" hidden>
                         <button type="button" class="engine-dropdown-option selected" role="option" aria-selected="true" data-value="google" data-label="Google">Google</button>
-                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="bing" data-label="Bing">Bing</button>
-                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="duckduckgo" data-label="DuckDuckGo">DuckDuckGo</button>
                         <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="brave" data-label="Brave">Brave</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="duckduckgo" data-label="DuckDuckGo">DuckDuckGo</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="bing" data-label="Bing">Bing</button>
                         <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="yahoo" data-label="Yahoo">Yahoo</button>
-                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="yandex" data-label="Yandex">Yandex</button>
-                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="baidu" data-label="Baidu">Baidu</button>
                     </div>
                     <select id="search-engine" class="search-engine-select-hidden">
                         <option value="google">Google</option>
-                        <option value="bing">Bing</option>
-                        <option value="duckduckgo">DuckDuckGo</option>
                         <option value="brave">Brave</option>
+                        <option value="duckduckgo">DuckDuckGo</option>
+                        <option value="bing">Bing</option>
                         <option value="yahoo">Yahoo</option>
-                        <option value="yandex">Yandex</option>
-                        <option value="baidu">Baidu</option>
                     </select>
                 </div>
                 <button onclick="performSearch()" class="search-btn">
@@ -1539,9 +1462,7 @@ import '@fontsource/inter/700.css';
                 bing: 'https://www.bing.com/search?q=',
                 duckduckgo: 'https://duckduckgo.com/?q=',
                 brave: 'https://search.brave.com/search?q=',
-                yahoo: 'https://search.yahoo.com/search?p=',
-                yandex: 'https://yandex.com/search/?text=',
-                baidu: 'https://www.baidu.com/s?wd='
+                yahoo: 'https://search.yahoo.com/search?p='
             };
             
             const selectedEngine = searchSelect.value;
