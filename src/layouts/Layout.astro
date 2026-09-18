@@ -176,6 +176,8 @@ import '@fontsource/inter/700.css';
         }
 
         .navigation {
+            position: relative;
+            z-index: 10;
             background: var(--card-bg);
             border-radius: 8px;
             padding: 0;
@@ -376,49 +378,117 @@ import '@fontsource/inter/700.css';
             box-shadow: 0 0 0 2px rgba(167, 192, 128, 0.2);
         }
 
-        .search-engine-select {
+        .engine-dropdown {
+            position: relative;
+            display: inline-flex;
+            height: 29px;
+        }
+
+        .engine-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            height: 29px;
+            min-width: 100px;
             padding: 6px 10px;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             background: var(--primary-bg);
             color: var(--text-secondary);
+            font-family: var(--font-family);
             font-size: 13px;
             cursor: pointer;
-            min-width: 100px;
             outline: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-            box-shadow: none;
-            -webkit-box-shadow: none;
+            transition: border-color 0.15s ease;
         }
-        
-        .search-engine-select:focus {
+
+        .engine-dropdown-toggle:hover,
+        .engine-dropdown-toggle[aria-expanded="true"] {
             border-color: var(--text-primary);
-            outline: none;
-            box-shadow: none;
-            -webkit-box-shadow: none;
         }
-        
-        .search-engine-select option {
-            background: var(--bg0);
+
+        .engine-dropdown-toggle::after {
+            content: "";
+            flex-shrink: 0;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 5px solid var(--text-secondary);
+            transition: transform 0.15s ease;
+        }
+
+        .engine-dropdown-toggle[aria-expanded="true"]::after {
+            transform: rotate(180deg);
+        }
+
+        .engine-dropdown-list {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 140px;
+            padding: 6px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border-radius: 12px;
+            z-index: 50;
+        }
+
+        .engine-dropdown-list[hidden] {
+            display: none;
+        }
+
+        .engine-dropdown-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
             color: var(--text-secondary);
-            padding: 8px;
-            border: none;
+            font-family: var(--font-family);
+            font-size: 13px;
+            cursor: pointer;
             outline: none;
-            box-shadow: none;
-            -webkit-box-shadow: none;
-            text-shadow: none;
-            background-clip: padding-box;
         }
-        
-        .search-engine-select option:hover,
-        .search-engine-select option:checked {
-            background: var(--bg2);
+
+        .engine-dropdown-option:hover,
+        .engine-dropdown-option:focus-visible {
+            background: var(--accent-bg);
             color: var(--text-primary);
-            box-shadow: none;
-            -webkit-box-shadow: none;
-            border: none;
+        }
+
+        .engine-dropdown-option.selected {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .search-engine-select-hidden {
+            display: none;
+        }
+
+        /* Frosted glass keycap style for the wallpaper theme — more opaque than the buttons since this panel floats over page content, not just wallpaper */
+        [data-theme="transparent"] .engine-dropdown-list {
+            background: linear-gradient(160deg, rgba(45, 53, 59, 0.94), rgba(35, 42, 46, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            box-shadow:
+                0 8px 20px -6px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Same shape for the solid theme, without the glass blur */
+        [data-theme="solid"] .engine-dropdown-list {
+            background: linear-gradient(160deg, rgba(79, 88, 94, 0.97), rgba(61, 72, 77, 0.97));
+            border: 1px solid var(--border-color);
+            box-shadow:
+                0 8px 20px -6px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         
         .search-btn,
@@ -433,7 +503,7 @@ import '@fontsource/inter/700.css';
             justify-content: center;
             align-items: center;
             width: 100px;
-            min-height: 32px;
+            height: 29px;
             padding: 0;
             border-color: transparent;
             transform: none;
@@ -442,57 +512,33 @@ import '@fontsource/inter/700.css';
 
         .search-btn span {
             cursor: pointer;
-            position: relative;
             width: 100%;
             height: 100%;
-            padding: 4px 12px;
-            margin: 2px 2px;
+            padding: 6px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            border-radius: 10px;
-            background: linear-gradient(180deg, var(--bg1), var(--bg-dim));
-            box-shadow: inset -8px 0 8px rgba(0, 0, 0, 0.15),
-                inset 0 -8px 8px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(0, 0, 0, 0.75);
-            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--accent-bg);
+            transition: border-color 0.15s ease, background 0.15s ease;
         }
 
-        .search-btn span::before {
-            content: "";
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            bottom: 2px;
-            right: 6px;
-            background: linear-gradient(90deg, var(--bg2), var(--bg4));
-            border-radius: 10px;
-            box-shadow: -10px -10px 10px rgba(255, 255, 255, 0.1),
-                10px 5px 10px rgba(0, 0, 0, 0.15);
-            border-left: 1px solid #0004;
-            border-bottom: 1px solid #0004;
-            border-top: 1px solid #0009;
+        .search-btn:hover span {
+            border-color: var(--text-primary);
+        }
+
+        .search-btn:active span {
+            background: var(--primary-bg);
         }
 
         .search-btn span i {
             font-family: var(--font-family);
-            position: relative;
             font-style: normal;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            text-transform: uppercase;
-            color: var(--fg);
-        }
-
-        .search-btn:active span::before {
-            top: 1px;
-            left: 1px;
-            bottom: 1px;
-            right: 3px;
-        }
-
-        .search-btn:active span i {
-            top: 0;
+            color: var(--text-secondary);
         }
 
         .groups-container {
@@ -1152,7 +1198,7 @@ import '@fontsource/inter/700.css';
                 flex: 1 1 100%;
             }
 
-            .search-engine-select {
+            .engine-dropdown-toggle {
                 min-width: 90px;
                 padding: 6px 8px;
                 font-size: 12px;
@@ -1201,15 +1247,36 @@ import '@fontsource/inter/700.css';
                     class="search-input"
                     placeholder="Enter your search query..."
                 />
-                <select id="search-engine" class="search-engine-select">
-                    <option value="google">Google</option>
-                    <option value="bing">Bing</option>
-                    <option value="duckduckgo">DuckDuckGo</option>
-                    <option value="brave">Brave</option>
-                    <option value="yahoo">Yahoo</option>
-                    <option value="yandex">Yandex</option>
-                    <option value="baidu">Baidu</option>
-                </select>
+                <div class="engine-dropdown" id="engine-dropdown">
+                    <button
+                        type="button"
+                        class="engine-dropdown-toggle"
+                        id="engine-toggle"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        onclick="window.toggleEngineDropdown()"
+                    >
+                        <span id="engine-toggle-label">Google</span>
+                    </button>
+                    <div class="engine-dropdown-list" id="engine-list" role="listbox" hidden>
+                        <button type="button" class="engine-dropdown-option selected" role="option" aria-selected="true" data-value="google" data-label="Google">Google</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="bing" data-label="Bing">Bing</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="duckduckgo" data-label="DuckDuckGo">DuckDuckGo</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="brave" data-label="Brave">Brave</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="yahoo" data-label="Yahoo">Yahoo</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="yandex" data-label="Yandex">Yandex</button>
+                        <button type="button" class="engine-dropdown-option" role="option" aria-selected="false" data-value="baidu" data-label="Baidu">Baidu</button>
+                    </div>
+                    <select id="search-engine" class="search-engine-select-hidden">
+                        <option value="google">Google</option>
+                        <option value="bing">Bing</option>
+                        <option value="duckduckgo">DuckDuckGo</option>
+                        <option value="brave">Brave</option>
+                        <option value="yahoo">Yahoo</option>
+                        <option value="yandex">Yandex</option>
+                        <option value="baidu">Baidu</option>
+                    </select>
+                </div>
                 <button onclick="performSearch()" class="search-btn">
                     <span><i>Search</i></span>
                 </button>
@@ -1376,6 +1443,55 @@ import '@fontsource/inter/700.css';
                 window.performSearch();
             }
         });
+
+        (function() {
+            var dropdown = document.getElementById('engine-dropdown');
+            var toggle = document.getElementById('engine-toggle');
+            var list = document.getElementById('engine-list');
+            var label = document.getElementById('engine-toggle-label');
+            var hiddenSelect = document.getElementById('search-engine');
+            if (!dropdown || !toggle || !list || !label || !hiddenSelect) return;
+
+            function closeList() {
+                list.hidden = true;
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+
+            function openList() {
+                list.hidden = false;
+                toggle.setAttribute('aria-expanded', 'true');
+            }
+
+            window.toggleEngineDropdown = function() {
+                if (list.hidden) openList(); else closeList();
+            };
+
+            list.querySelectorAll('.engine-dropdown-option').forEach(function(option) {
+                option.addEventListener('click', function() {
+                    list.querySelectorAll('.engine-dropdown-option').forEach(function(o) {
+                        o.classList.remove('selected');
+                        o.setAttribute('aria-selected', 'false');
+                    });
+                    option.classList.add('selected');
+                    option.setAttribute('aria-selected', 'true');
+                    label.textContent = option.dataset.label;
+                    hiddenSelect.value = option.dataset.value;
+                    closeList();
+                    toggle.focus();
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!dropdown.contains(e.target)) closeList();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !list.hidden) {
+                    closeList();
+                    toggle.focus();
+                }
+            });
+        })();
     </script>
 </body>
 </html>
