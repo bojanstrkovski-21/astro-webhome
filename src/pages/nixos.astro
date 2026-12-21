@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const columns = [
+  {
+    title: 'Official NixOS',
+    links: [
+      { name: 'NixOS', url: 'https://nixos.org/', abbrev: 'NX' },
+      { name: 'NixOS Wiki', url: 'https://wiki.nixos.org/', abbrev: 'NW' },
+      { name: 'nix.dev', url: 'https://nix.dev/', abbrev: 'ND' }
+    ]
+  },
+  {
+    title: 'NixOS Community',
+    links: [
+      { name: 'NixOS & Flakes Book', url: 'https://nixos-and-flakes.thiscute.world/', abbrev: 'NF' },
+      { name: 'Zero to Nix', url: 'https://zero-to-nix.com/', abbrev: 'ZN' },
+      { name: 'Nix Pills', url: 'https://nixos.org/guides/nix-pills/', abbrev: 'NP' },
+      { name: 'Home Manager', url: 'https://nix-community.github.io/home-manager/', abbrev: 'HM' }
+    ]
+  },
+  {
+    title: 'NixOS Search Tools',
+    links: [
+      { name: 'NixOS Search', url: 'https://search.nixos.org/', abbrev: 'NS' },
+      { name: 'Noogle', url: 'https://noogle.dev/', abbrev: 'NG' },
+      { name: 'MyNixOS', url: 'https://mynixos.com/', abbrev: 'MN' }
+    ]
+  }
+];
+---
+
+<Layout title="NixOS - Bookmark Dashboard">
+  <div class="groups-container nixos-columns">
+    {columns.map(col => (
+      <div class="group">
+        <h2 class="group-header">{col.title}</h2>
+        <div class="links-grid">
+          {col.links.map(link => (
+            <a href={link.url} target="_blank" class="link-item" data-abbrev={link.abbrev}>
+              <span><i>{link.name}</i></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  /* Page-specific: always three columns on desktop, stacked on narrow screens */
+  .nixos-columns {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  @media (max-width: 800px) {
+    .nixos-columns {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
